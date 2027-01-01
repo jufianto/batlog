@@ -26,3 +26,6 @@ brand/kit/source/node_modules/
 brand/kit/source/.venv/
 brand/kit/.build/
 __pycache__/
+
+# Verification proof (.claude/skills/verify-batlog)
+/.verify-evidence/

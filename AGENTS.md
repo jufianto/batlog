@@ -29,8 +29,24 @@ CGO_ENABLED=0 go build .  # produces ./batlog
   `make brand-check` fails on one that is not. Anything visual follows the
   `batlog-brand` skill.
 
+## Testing and verification
+
+Parameters (read by `testing-changes`):
+
+- Unit and integration: `CGO_ENABLED=0 go test ./...`, or one package (`./cmd`). Everything CI runs: `make test`.
+- End to end: none automated. By hand, with the built program: the `verify-batlog` skill.
+- Isolated stack: `verify-batlog`. Never the installed `batlog`, its launchd service or
+  `~/Library/Application Support/batlog`; never run `daemon install` or `daemon uninstall` from a checkout.
+- Test accounts: none. Seed data: `.claude/skills/verify-batlog/seed.sql`.
+- Persona file: `docs/reference/ux-personas.md` (Draft).
+- Scenario list and feature index: `docs/qa/scenarios.md`.
+
+Definition of done: the tests the change needs are written and run per `testing-changes`, and the
+change is proven with `verify-batlog`.
+
 ## Skills
 
 | Skill | Use for |
 |---|---|
 | [`batlog-brand`](./.claude/skills/batlog-brand/SKILL.md) | Anything visual: `batlog ui` styles, colour in command output, the README logo, icons, the brand kit and guide |
+| [`verify-batlog`](./.claude/skills/verify-batlog/SKILL.md) | Proving a change: the built program on a scratch data folder, commands, `batlog ui` and the recorder loop |
