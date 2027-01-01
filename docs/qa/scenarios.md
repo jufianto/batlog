@@ -16,15 +16,16 @@ feature by hand: [verify-batlog](../../.claude/skills/verify-batlog/features/REA
 ## Feature index
 
 No test runs the built program end to end. The `cmd` tests run the real command on a real SQLite file, with the battery,
-launchctl and the clock faked.
+launchctl and the clock faked. `cmd/journey_test.go` goes from the recorder's loop to `history` and `top --session`; the
+others start from rows a test wrote.
 
 | Feature | Scenario | Automated test | Manual check |
 |---|---|---|---|
 | Status | STATUS-01 | `cmd/status_test.go`, `internal/status`, `internal/battery` | `features/status-and-health.md` |
-| Top apps | DRAIN-01 | `cmd/top_test.go` (`TestTopSession`), `internal/top` | `features/what-drained-it.md`; against Activity Monitor: [CONTRIBUTING](../../CONTRIBUTING.md) |
+| Top apps | DRAIN-01 | `cmd/journey_test.go` (`TestRecordThenAsk`), `cmd/top_test.go`, `internal/top` | `features/what-drained-it.md`; against Activity Monitor: [CONTRIBUTING](../../CONTRIBUTING.md) |
 | History | LAST-01 | `cmd/history_test.go`, `internal/history` | `features/battery-sessions.md` |
 | Health | HEALTH-01 | `cmd/health_test.go`, `internal/health` | `features/status-and-health.md` |
-| Recorder | REC-01 | `cmd/daemon_test.go`, `internal/recorder`, `internal/launchd`, `internal/store`, `internal/energy` | The loop: `features/recorder.md`. Install, login and upgrade: by hand, on a Mac whose recording may stop |
+| Recorder | REC-01 | `cmd/daemon_test.go`, `cmd/journey_test.go`, `internal/recorder`, `internal/launchd`, `internal/store`, `internal/energy` | The loop: `features/recorder.md`. Install, login and upgrade: by hand, on a Mac whose recording may stop |
 | Full-screen view | DRAIN-01, by keyboard | `internal/ui` (golden screens), `cmd/ui_test.go` (same numbers as the commands) | `features/ui.md` |
 | Report | not written yet | `cmd/report_test.go`, `internal/report` | |
 | Export | not written yet | `cmd/export_test.go` | |
