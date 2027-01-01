@@ -200,6 +200,29 @@ func TestInstallIsIdempotent(t *testing.T) {
 	}
 }
 
+func TestInstallNamesTheBinaryItReplaces(t *testing.T) {
+	stubDaemon(t)
+	install := func(bin string) string {
+		t.Helper()
+		executable = func() (string, error) { return bin, nil }
+		out, err := run(t, "daemon", "install")
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	if out := install("/opt/homebrew/bin/batlog"); strings.Contains(out, "replaced") {
+		t.Errorf("first install replaces nothing:\n%s", out)
+	}
+	if out := install("/opt/homebrew/bin/batlog"); strings.Contains(out, "replaced") {
+		t.Errorf("same binary again replaces nothing:\n%s", out)
+	}
+	want := "binary     /src/batlog-dev\nreplaced   /opt/homebrew/bin/batlog\n"
+	if out := install("/src/batlog-dev"); !strings.Contains(out, want) {
+		t.Errorf("output:\n%s\nwant it to contain:\n%s", out, want)
+	}
+}
+
 func TestInstallPassesBatlogHome(t *testing.T) {
 	e := stubDaemon(t)
 	t.Setenv("BATLOG_HOME", "/data dir")

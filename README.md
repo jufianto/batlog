@@ -25,7 +25,7 @@ app energy from about 21:45 only, when recording started; battery cost covers th
 heaviest 30 min: 21:20 → 21:50 · 20.0 W average
 ```
 
-> **Status: early (v0.1, pre-release), and in daily use.** Every v1 command
+> **Status: early (v0.2, pre-release), and in daily use.** Every v1 command
 > works: `status`, `health`, `history`, `top`, `report`, `export` and the
 > background recorder.
 

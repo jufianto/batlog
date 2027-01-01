@@ -23,7 +23,8 @@ batlog daemon install | uninstall | status | logs [-f] | run [--once]
 2. `launchctl bootstrap gui/$UID <plist>`. Idempotent: if already loaded,
    `bootout` first (this also fixes a moved binary after an upgrade).
 3. Create the data directory ([ADR-0005](../adr/0005-data-in-application-support.md)),
-   create the database, run migrations. Print the paths.
+   create the database, run migrations. Print the paths, and `replaced` with
+   the old binary when the plist ran a different one.
 
 **run loop, every 60 s**
 1. Battery probe (`ioreg`) → one `samples` row.

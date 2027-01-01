@@ -137,6 +137,14 @@ func runInstall(ctx context.Context, out io.Writer) error {
 	if err := os.MkdirAll(filepath.Dir(ap), 0o755); err != nil {
 		return err
 	}
+	// There is one recorder per user, so installing from another build takes
+	// over from the one the old plist runs: say which.
+	replaced := ""
+	if old, err := os.ReadFile(ap); err == nil {
+		if p, err := launchd.Program(old); err == nil && p != bin {
+			replaced = p
+		}
+	}
 	if err := os.WriteFile(ap, data, 0o644); err != nil {
 		return err
 	}
@@ -160,6 +168,9 @@ func runInstall(ctx context.Context, out io.Writer) error {
 	}
 	fmt.Fprintln(out, "✓ batlog daemon installed: recording every 60 s, now and at every login")
 	fmt.Fprintf(out, "binary     %s\n", bin)
+	if replaced != "" {
+		fmt.Fprintf(out, "replaced   %s\n", replaced)
+	}
 	fmt.Fprintf(out, "plist      %s\n", tilde(ap))
 	fmt.Fprintf(out, "database   %s\n", tilde(dbp))
 	fmt.Fprintf(out, "log        %s\n", tilde(logp))
