@@ -1,10 +1,10 @@
 # batlog user persona and UX rules
 
-Status: Draft 2027-01-01, 6 tags marked assumed
+Status: Draft 2027-01-01; Jufi confirmed the users and the first job the same day, 5 tags still marked assumed
 Sources: [PRD](../prd/tracker.md), [README](../../README.md), [specs](../specs/). No other user has been observed yet.
 
 One surface, the terminal (commands and `batlog ui`), and one main persona. Others, lowest priority: developers who find
-it on Homebrew (doc: PRD); none known today (assumed).
+it on Homebrew (doc: PRD); none known today (Jufi, 2027-01-01).
 
 ## Jufi: the Mac user at a terminal (main persona)
 
@@ -13,7 +13,7 @@ it on Homebrew (doc: PRD); none known today (assumed).
 - **Digital confidence:** high in a shell; does not know battery terms such as raw capacity or coalition (assumed).
   Runs the command again with `--help` before opening the docs (assumed).
 - **Language:** plain English (code: `cmd/`).
-- **Jobs**, most frequent first (order assumed):
+- **Jobs**, most frequent first (the first: Jufi, 2027-01-01; the order of the rest assumed):
   1. "How full am I, and how long have I got?"
   2. "That charge went fast. What drained it?" (doc: README)
   3. "How long does my battery really last?" (doc: PRD)
